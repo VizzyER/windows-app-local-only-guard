@@ -15,7 +15,11 @@ jobs:
       - name: Smoke test CLI
         shell: pwsh
         run: |
+          $nativeErrors = $PSNativeCommandUseErrorActionPreference
+          $PSNativeCommandUseErrorActionPreference = $false
           $output = & .\bin\LocalOnlyGuard.exe 2>&1
-          if ($LASTEXITCODE -eq 0 -or $output -notmatch 'Usage:') {
+          $exitCode = $LASTEXITCODE
+          $PSNativeCommandUseErrorActionPreference = $nativeErrors
+          if ($exitCode -eq 0 -or $output -notmatch 'Usage:') {
             throw 'Expected usage validation from the CLI.'
           }
