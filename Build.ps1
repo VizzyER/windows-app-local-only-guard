@@ -21,4 +21,3 @@ if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $output)) { throw '构�
 $hash = (Get-FileHash -LiteralPath $output -Algorithm SHA256).Hash
 Write-Output "构建完成：$output"
 Write-Output "SHA256：$hash"
-

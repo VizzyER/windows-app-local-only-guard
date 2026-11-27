@@ -71,4 +71,3 @@ $json | Set-Content -LiteralPath (Join-Path $out 'network-guard-tests.json') -En
 $json
 $failed = @($results.Keys | Where-Object { $results[$_] -is [bool] -and -not $results[$_] })
 if ($failed.Count) { throw ('集成测试失败：' + ($failed -join ', ')) }
-
