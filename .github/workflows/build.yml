@@ -23,3 +23,4 @@ jobs:
           if ($exitCode -eq 0 -or $output -notmatch 'Usage:') {
             throw 'Expected usage validation from the CLI.'
           }
+          exit 0
